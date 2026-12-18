@@ -32,3 +32,20 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(result.stdout, expected + "\n")
                 self.assertEqual(result.stderr, "")
+
+    def test_errors(self):
+        cases = [
+            (["branch", "a", "bad/ref"], "담당자"),
+            (["commit", "docs", "wip"], "제목"),
+            (["issue", "0"], "이슈 번호"),
+            (["issue", "no-number"], "no-number"),
+            (["pr", "1", "--what", "수정", "--why", "오류", "--how", " "], "How"),
+            (["pr", "1"], "--what"),
+        ]
+        for args, hint in cases:
+            with self.subTest(args=args):
+                result = invoke(*args)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(hint, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
