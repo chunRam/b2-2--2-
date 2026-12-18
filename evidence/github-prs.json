@@ -6,8 +6,8 @@
     "role": "Codex",
     "branch": "feature/chunram-hotfix-guide",
     "base": "main",
-    "state": "OPEN",
-    "mergedAt": null,
+    "state": "MERGED",
+    "mergedAt": "2026-12-18T11:46:02Z",
     "decision": "REVIEW_REQUIRED",
     "issues": [
       "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/1"
@@ -19,7 +19,9 @@
         "state": "COMMENTED",
         "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3#pullrequestreview-6409778411"
       }
-    ]
+    ],
+    "mergedBy": "chunRam",
+    "mergeCommit": "ba2ba083be3be89828fa140d743241ec5af5612e"
   },
   {
     "number": 4,
@@ -28,8 +30,8 @@
     "role": "Codex",
     "branch": "feature/chunram-evidence-index",
     "base": "main",
-    "state": "OPEN",
-    "mergedAt": null,
+    "state": "MERGED",
+    "mergedAt": "2026-12-18T11:46:05Z",
     "decision": "REVIEW_REQUIRED",
     "issues": [
       "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/2"
@@ -41,7 +43,9 @@
         "state": "COMMENTED",
         "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4#pullrequestreview-6409778564"
       }
-    ]
+    ],
+    "mergedBy": "chunRam",
+    "mergeCommit": "68a525718666bf8d5725a59fec450311e6fe8fcd"
   },
   {
     "number": 9,
@@ -50,8 +54,8 @@
     "role": "Atlas",
     "branch": "feature/atlas-hotfix",
     "base": "main",
-    "state": "OPEN",
-    "mergedAt": null,
+    "state": "MERGED",
+    "mergedAt": "2026-12-18T11:45:50Z",
     "decision": "REVIEW_REQUIRED",
     "issues": [
       "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/5"
@@ -69,7 +73,9 @@
         "state": "COMMENTED",
         "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9#pullrequestreview-6409802584"
       }
-    ]
+    ],
+    "mergedBy": "chunRam",
+    "mergeCommit": "24dc479c35a3c5a143cf47415a576a5ce76fa40f"
   },
   {
     "number": 10,
@@ -78,8 +84,8 @@
     "role": "Bora",
     "branch": "feature/bora-review",
     "base": "main",
-    "state": "OPEN",
-    "mergedAt": null,
+    "state": "MERGED",
+    "mergedAt": "2026-12-18T11:45:53Z",
     "decision": "REVIEW_REQUIRED",
     "issues": [
       "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/6"
@@ -97,7 +103,9 @@
         "state": "COMMENTED",
         "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/10#pullrequestreview-6409802740"
       }
-    ]
+    ],
+    "mergedBy": "chunRam",
+    "mergeCommit": "65c8b097cd69e0f2a79b71bd4fdaac424806e299"
   },
   {
     "number": 11,
@@ -106,8 +114,8 @@
     "role": "Atlas",
     "branch": "feature/atlas-prepush",
     "base": "main",
-    "state": "OPEN",
-    "mergedAt": null,
+    "state": "MERGED",
+    "mergedAt": "2026-12-18T11:45:56Z",
     "decision": "REVIEW_REQUIRED",
     "issues": [
       "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/7"
@@ -119,7 +127,9 @@
         "state": "COMMENTED",
         "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/11#pullrequestreview-6409790727"
       }
-    ]
+    ],
+    "mergedBy": "chunRam",
+    "mergeCommit": "801ae0b56a5079f14f1832a2ac28d6878698c174"
   },
   {
     "number": 12,
@@ -128,8 +138,8 @@
     "role": "Bora",
     "branch": "feature/bora-recovery",
     "base": "main",
-    "state": "OPEN",
-    "mergedAt": null,
+    "state": "MERGED",
+    "mergedAt": "2026-12-18T11:45:59Z",
     "decision": "REVIEW_REQUIRED",
     "issues": [
       "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/8"
@@ -141,6 +151,8 @@
         "state": "COMMENTED",
         "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12#pullrequestreview-6409794464"
       }
-    ]
+    ],
+    "mergedBy": "chunRam",
+    "mergeCommit": "0963f21e8fc7d38286e739045c4e796c17aceb91"
   }
 ]

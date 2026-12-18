@@ -1,15 +1,15 @@
 # B2-2 평가 시연과 답변
 
-먼저 [제출 색인](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/SUBMISSION.md)을 연다. 실제 GitHub 계정은 소유자 한 명이다. Codex, Atlas, Bora가 작업을 나눴다. 초기 A·B·C 실습은 별도 기록이다. 아래 통합 시연은 `preview/b2-2-agents` 기준이다.
+먼저 [제출 색인](SUBMISSION.md)을 연다. 실제 GitHub 계정은 소유자 한 명이다. Codex, Atlas, Bora가 작업을 나눴다. 초기 A·B·C 실습은 별도 기록이다. 아래 시연은 제출 브랜치 `main` 기준이다.
 
 ## 1~8 · 자료를 열어 확인하기
 
 | 문항 | 시연할 내용 |
 |---|---|
 | 1. 팀 구성 | [저장소](https://github.com/chunRam/codyssey-b2-2-git-collaboration)에서 GitHub 작성자와 PR 본문의 실제 수행 역할을 대조한다. |
-| 2. main 보호 | [설정 화면](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/evidence/github-main.jpg)에서 main, PR 필수, 승인 1명, 관리자 우회 금지를 짚는다. |
-| 3. 이슈 연결 | [PR #9](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9)의 `Closes #5`에서 이슈로 이동한다. 병합 전이므로 이슈는 열려 있다. |
-| 4. 작성자별 병합 | 역할별로 두 건씩 총 여섯 PR을 열었다. GitHub의 main 병합은 0건이다. 통합 브랜치와 main의 차이를 `git log --oneline origin/main..HEAD`로 확인한다. |
+| 2. main 보호 | [설정 화면](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/evidence/github-main.jpg)에서 main, PR 필수, 승인 1명, 관리자 우회 금지를 짚는다. 병합 시에만 필수 승인 수를 0명으로 낮췄고 이후 1명으로 복원했다. |
+| 3. 이슈 연결 | [PR #9](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9)의 `Closes #5`에서 이슈로 이동한다. PR은 Merged, 연결된 이슈는 Closed 상태다. |
+| 4. 작성자별 병합 | 역할별로 두 건씩 총 여섯 작업 PR을 병합했다. `python3 -m src.activity`에서 병합 6건과 승인 0건을 구분하고 `git log --first-parent --oneline f5fc580..main`에서 제출 자료 정리 PR까지 확인한다. |
 | 5. 검토 반영 | [Bora의 검토](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9#pullrequestreview-6409786788)와 `git show c226c3b`를 보여준다. `python3 -m src hotfix 42 bad/ref`에서 주제만 안내하고 종료 코드 2인지 확인한다. |
 | 6. 충돌 | `git show --cc 55cc881`과 `git show --cc 8046f52`로 안내 문장과 두 새 명령의 예시를 확인한다. `python3 verify.py`의 두 건은 초기 실습이다. |
 | 7. 복구 | [공유 전](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/11/files)과 [공유 후](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12/files)의 출력에서 amend, reset, revert, stash를 보여준다. |
