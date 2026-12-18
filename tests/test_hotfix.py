@@ -34,4 +34,5 @@ class HotfixTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 self.assertEqual(result.stdout, "")
                 self.assertIn(hint, result.stderr)
+                self.assertNotIn("담당자", result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
