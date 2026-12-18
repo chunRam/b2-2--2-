@@ -1,16 +1,18 @@
 # B2-2 평가 시연과 답변
 
-첫 화면에서 “이 저장소는 한 사람이 A·B·C 역할을 나누어 진행한 로컬 Git 실습입니다”라고 범위를 밝힌다. [제출물 인덱스](SUBMISSION.md)를 열고, 프로그램 출력과 Git 이력을 차례로 보여준다.
+“한 사람이 세 역할로 실습했습니다. 이후 GitHub에서 main을 보호하고 문서 보완 PR 두 건을 열었습니다. 두 PR 모두 다른 사람의 승인을 기다리고 있습니다.”
+
+먼저 [PR #4의 제출물 인덱스](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/SUBMISSION.md)를 열고, GitHub에서 확인한 내역과 로컬 실습을 나눠 보여준다.
 
 ## 1~8 · 자료를 열어 확인하기
 
 | 문항 | 시연할 내용 |
 |---|---|
-| 1. 팀 구성 | [역할 배정](SUBMISSION.md)을 보여준다. 실제 참여자는 1명이다. 실팀이라면 저장소 권한 화면에서 3~5명의 접근 권한을 확인한다. |
-| 2. main 보호 | `python3 practice.py`를 실행해 [거부 4건과 허용 6건](evidence/protection.txt)을 보여준다. GitHub 보호 규칙과 승인 여부는 설정 화면과 실제 PR이 있어야 증명할 수 있다. |
-| 3. 이슈 연결 | `python3 -m src issue 12`를 실행한다. 출력된 문구의 위치를 [PR 양식](.github/pull_request_template.md)에서 짚는다. |
-| 4. 역할별 병합 | `python3 verify.py`에서 L1~L6의 병합 커밋을 확인한다. [작업표](docs/tasks.md)에 역할별로 두 건씩 연결했다. |
-| 5. 검토 반영 | [L3](docs/tasks.md#review3)에서 True가 1로 처리되는 문제를 설명하고 `git show e83daa8`로 검사와 테스트를 보여준다. 자체 검토 사례다. |
+| 1. 팀 구성 | [개인 저장소](https://github.com/chunRam/codyssey-b2-2-git-collaboration)의 참여자는 소유자 1명이다. A·B·C는 역할 이름으로, 3~5명 팀 구성 요건은 남아 있다. |
+| 2. main 보호 | [GitHub 설정 캡처](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/evidence/github-main.jpg)에서 main, PR 필수, 승인 1명, 관리자 우회 금지를 짚는다. 보호 적용 이전의 로컬 병합은 별도로 설명한다. |
+| 3. 이슈 연결 | [PR #3](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3)의 `Closes #1`과 [PR #4](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4)의 `Closes #2`를 열어 연결된 이슈와 요구사항을 확인한다. |
+| 4. 작성자별 병합 | 두 PR 모두 작성자는 chunRam이며 승인 대기 중이다. 병합은 0건이다. `python3 verify.py`가 확인하는 6건은 [로컬 실습](docs/tasks.md)이다. |
+| 5. 검토 반영 | 팀원의 리뷰와 반영 기록은 없다. [L3](docs/tasks.md#review3)의 자체 검토 예시로 True가 1로 처리되는 문제를 설명하고 `git show e83daa8`로 변경을 보여준다. |
 | 6. 충돌 | `python3 verify.py`의 두 마커 블록을 비교한다. [첫 충돌](evidence/conflict-1.txt)에서는 두 예시를, [두 번째](evidence/conflict-2.txt)에서는 세 예시를 보존했다. |
 | 7. 복구 | [전후 출력](evidence/git-actions.txt)에서 amend, reset, stash, revert를 찾는다. `git diff 389388a^ 39b4c94`가 비어 있으면 임시 변경이 취소된 것이다. |
 | 8. 협업 문서 | [규칙](docs/CONTRIBUTING.md), [충돌](docs/conflict-resolution.md), [복구](docs/troubleshooting-log.md) 순으로 이동한다. |
