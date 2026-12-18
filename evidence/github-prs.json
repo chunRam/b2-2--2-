@@ -1,0 +1,28 @@
+[
+    {
+        "author": "chunRam",
+        "baseRefName": "main",
+        "issues": [
+            "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/1"
+        ],
+        "mergeStateStatus": "BLOCKED",
+        "mergedAt": null,
+        "reviewDecision": "REVIEW_REQUIRED",
+        "reviews": 0,
+        "state": "OPEN",
+        "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3"
+    },
+    {
+        "author": "chunRam",
+        "baseRefName": "main",
+        "issues": [
+            "https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/2"
+        ],
+        "mergeStateStatus": "BLOCKED",
+        "mergedAt": null,
+        "reviewDecision": "REVIEW_REQUIRED",
+        "reviews": 0,
+        "state": "OPEN",
+        "url": "https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4"
+    }
+]

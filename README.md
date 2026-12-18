@@ -2,7 +2,7 @@
 
 브랜치 이름, 커밋 제목, 이슈 연결 문구와 PR 본문을 터미널에서 만든다. 입력을 검사하고 복사할 문구를 출력한다. 명령을 실행해도 GitHub에 글이 올라가거나 브랜치가 생성되지 않는다.
 
-**1인 실습** · 세 역할로 나눠 여섯 작업을 로컬에서 병합했다. 실제 GitHub 팀원, PR 승인과 보호 설정은 별도다. [제출물 인덱스](SUBMISSION.md)에서 역할과 근거를 확인할 수 있다.
+**1인 실습** · 세 역할로 나눠 여섯 작업을 로컬에서 병합했다. GitHub에서는 `main` 보호를 설정하고 이슈에 연결한 PR 두 건을 열었다. 두 건 모두 다른 사람의 승인을 기다리고 있다. [제출물 인덱스](SUBMISSION.md)에서 실제 PR과 로컬 실습을 구분해 확인할 수 있다.
 
 ## 실행 방법
 
@@ -35,7 +35,7 @@ git log --oneline --graph --all
 
 | 문항 | 자료 |
 |---|---|
-| 1~5 · 팀, 이슈, PR, 리뷰 | [역할별 색인](SUBMISSION.md) · [작업 6건과 자체 검토](docs/tasks.md) |
+| 1~5 · 팀, 이슈, PR, 리뷰 | [GitHub 활동과 보호 설정](SUBMISSION.md#github-활동과-보호-설정) · [작업 6건과 자체 검토](docs/tasks.md) |
 | 6~8 · 충돌, 복구, 문서 | [충돌 해결](docs/conflict-resolution.md) · [복구 4종](docs/troubleshooting-log.md) · [협업 규칙](docs/CONTRIBUTING.md) |
 | 9~13 · 작업 방식 | [실행 예시](docs/examples.md) · [PR 양식](.github/pull_request_template.md) |
 | 14~22 · 개념과 상황 대응 | [전체 22문항 시연 및 답변](DEMO.md) · [실습 출력](evidence/git-actions.txt) |
