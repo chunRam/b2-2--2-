@@ -1,0 +1,72 @@
+Codex · AI 에이전트 · 별도 로컬 복제본의 feature/codex-check
+$ git status -sb
+## feature/codex-check
+exit = 0
+docs/examples.md 끝에 공백 3개가 있는 점검용 줄 추가
+$ git diff --check origin/main...HEAD
+
+exit = 0
+$ git diff --check
+docs/examples.md:30: trailing whitespace.
++점검용 줄
+exit = 2
+$ git add docs/examples.md
+
+exit = 0
+$ git diff --check
+
+exit = 0
+$ git diff --cached --check
+docs/examples.md:30: trailing whitespace.
++점검용 줄
+exit = 2
+$ git restore --staged docs/examples.md
+
+exit = 0
+$ git stash push -m "check trailing spaces"
+Saved working directory and index state On feature/codex-check: check trailing spaces
+exit = 0
+$ git switch main
+Your branch is up to date with 'origin/main'.
+Switched to branch 'main'
+exit = 0
+$ git status -sb
+## main...origin/main
+exit = 0
+$ git switch feature/codex-check
+Switched to branch 'feature/codex-check'
+exit = 0
+$ git stash pop
+On branch feature/codex-check
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docs/examples.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (dfc32f9d0c6c4d653f27f0d35308a3b9bb23c181)
+exit = 0
+$ git diff --check
+docs/examples.md:30: trailing whitespace.
++점검용 줄
+exit = 2
+$ git diff --check
+
+exit = 0
+$ git add docs/examples.md
+
+exit = 0
+$ git diff --cached --check
+
+exit = 0
+$ git commit -m "docs: 공백 검사 실습 문장 추가"
+[feature/codex-check 1f3bc5a] docs: 공백 검사 실습 문장 추가
+ 1 file changed, 1 insertion(+)
+exit = 0
+$ git diff --check origin/main...HEAD
+
+exit = 0
+$ git diff --stat origin/main...HEAD
+ docs/examples.md | 1 +
+ 1 file changed, 1 insertion(+)
+exit = 0
