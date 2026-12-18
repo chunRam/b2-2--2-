@@ -6,9 +6,9 @@
 
 ## GitHub 활동과 보호 설정
 
-2026-12-18에 역할별 2건씩 **작업 PR 6건을 모두 `main`에 병합**했다. 연결한 이슈 6건도 닫혔다. 아래 집계는 세 역할이 맡은 작업 6건을 대상으로 한다. [제출 자료 정리 이슈 #13](https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/13)와 이를 처리하는 PR은 별도로 구분한다.
+2026-12-18에 역할별 2건씩 **작업 PR 6건을 모두 `main`에 병합**했다. 연결한 이슈 6건도 닫혔다. 아래 집계는 세 역할이 맡은 작업 6건을 대상으로 한다. [제출 자료 정리 이슈 #13](https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/13)와 이를 처리하는 [PR #14](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/14)는 별도로 구분한다.
 
-**병합 조건** — PR 필수, 관리자 우회 금지와 강제 push 금지는 유지했다. 소유자 한 명만 참여해 이번 작업과 제출 자료의 병합 시점에 필수 승인 수만 1명에서 0명으로 낮췄고 이후 1명으로 복원했다. GitHub의 독립 계정 승인은 0건이다. 아래의 검토 링크는 AI 에이전트의 의견이다.
+**병합 조건** — PR 필수, 관리자 우회 금지와 강제 push 금지는 유지했다. 소유자 한 명만 참여해 위 여섯 작업의 병합 시점에 필수 승인 수만 1명에서 0명으로 낮췄고 이후 1명으로 복원했다. GitHub의 독립 계정 승인은 0건이다. 아래의 검토 링크는 AI 에이전트의 의견이다.
 
 | 수행 역할 | 게시 계정 | 이슈 → PR | 검토 의견 | 작성자 답글과 반영 커밋 | main 병합 |
 |---|---|---|---|---|---|
@@ -18,6 +18,8 @@
 | Bora | chunRam | [#8](https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/8) → [#12](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12) | [Atlas](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12#pullrequestreview-6409794464) | [답글](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12#issuecomment-7839326660) · [f368bfa](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/f368bfa0ff67cfbedb5d478911d1c8449d478f70) 복원할 stash 선택 | [0963f21](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/0963f21e8fc7d38286e739045c4e796c17aceb91) |
 | Codex | chunRam | [#1](https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/1) → [#3](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3) | [Atlas](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3#pullrequestreview-6409778411) | [답글](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3#issuecomment-7839324089) · [1856755](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/1856755a311338885e149fccc4f1fcb9e965bba3) 커밋 전후 검사 분리 | [ba2ba08](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/ba2ba083be3be89828fa140d743241ec5af5612e) |
 | Codex | chunRam | [#2](https://github.com/chunRam/codyssey-b2-2-git-collaboration/issues/2) → [#4](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4) | [Bora](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4#pullrequestreview-6409778564) | [답글](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4#issuecomment-7839342324) · [bcaf7d8](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/bcaf7d8f067ecf6065a9abdaa84679b80ba81100) 계정과 역할 집계 분리 | [68a5257](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/68a525718666bf8d5725a59fec450311e6fe8fcd) |
+
+작업 PR 6건의 병합 커밋만 다시 확인하려면 `git log --first-parent --oneline f5fc580..68a5257`을 실행한다. 제출 정리 PR #14의 검토와 병합은 해당 PR에서 확인한다.
 
 ### 역할별 기여
 
