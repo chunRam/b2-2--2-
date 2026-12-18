@@ -18,6 +18,7 @@
 |---|---|
 | 실행과 결과 | [README](README.md) · [입출력 예시](docs/examples.md) · [테스트 실행 결과](evidence/tests.txt) |
 | 팀 규칙 | [협업 가이드](docs/CONTRIBUTING.md) · [이슈 양식](.github/ISSUE_TEMPLATE/task.md) · [PR 양식](.github/pull_request_template.md) |
+| main 보호 원리 | [1인 역할 시연](practice.py) · [임시 원격의 판정 결과](evidence/protection.txt) |
 | Git 이력 | [여섯 번째 병합 직후의 그래프](evidence/graph.txt) · [검증 프로그램](verify.py) |
 | 비자명 충돌 2건 | [해결 과정](docs/conflict-resolution.md) · [첫 번째](evidence/conflict-1.txt) · [두 번째](evidence/conflict-2.txt) |
 | 복구 실습 4종 | [참여 역할과 선택 이유](docs/troubleshooting-log.md) · [실제 출력](evidence/git-actions.txt) |

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Temporary, single-user training remote only. Its owner can edit the role file.
+set -eu
+deny() { echo "LAB-DENY $1" >&2; exit 1; }
+while read -r old new ref; do
+    [ "$ref" = refs/heads/main ] || deny unexpected-ref
+    parents=$(git show -s --format=%P "$new")
+    case "$parents" in
+        "$old "*) ;;
+        *) deny direct-push ;;
+    esac
+    [ -s lab-review ] || deny missing-approval
+    read -r reviewed author reviewer < lab-review || deny missing-approval
+    [ "$parents" = "$old $reviewed" ] || deny changed-tip
+    [ -n "$reviewer" ] && [ "$author" != "$reviewer" ] || deny self-approval
+done

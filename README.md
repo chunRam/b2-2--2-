@@ -22,12 +22,14 @@ python3 -m src pr 12 --what "0 입력 거부" --why "이슈 번호는 1부터 �
 ```bash
 python3 -m unittest discover -v
 python3 verify.py
+python3 practice.py
 git log --oneline --graph --all
 ```
 
 1. 테스트 13개가 통과하면 마지막에 `OK`가 나온다. 오류 시연은 `python3 -m src issue 0`을 실행하고 바로 `echo $?`로 종료 코드 2를 확인한다.
 2. 검증 프로그램은 로컬 병합 6건, revert 전후 파일 일치와 충돌 2건을 확인한다. 임시 파일에서 충돌을 다시 만들고 마커와 해결 결과를 비교한다.
-3. Git 이력이 없는 ZIP에서는 첫 번째 명령만 실행하고 [저장된 그래프](evidence/graph.txt)와 [충돌 기록](docs/conflict-resolution.md)을 연다.
+3. macOS 또는 Linux에서 `python3 practice.py`로 [보호 규칙 시연](evidence/protection.txt)을 실행한다. 임시 로컬 Git 원격에서 직접 push, 승인 누락, 자기 승인, 검토 뒤 변경을 각각 거부하고 역할별 병합 여섯 건을 재생한다. 끝나면 임시 폴더가 지워진다.
+4. Git 이력이 없는 ZIP에서는 첫 번째 명령만 실행하고 [저장된 그래프](evidence/graph.txt)와 [충돌 기록](docs/conflict-resolution.md)을 연다.
 
 ## 평가 문항별 바로가기
 

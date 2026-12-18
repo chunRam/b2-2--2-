@@ -7,7 +7,7 @@
 | 문항 | 시연할 내용 |
 |---|---|
 | 1. 팀 구성 | [역할 배정](SUBMISSION.md)을 보여준다. 실제 참여자는 1명이다. 실팀이라면 저장소 권한 화면에서 3~5명의 접근 권한을 확인한다. |
-| 2. main 보호 | [병합 규칙](docs/CONTRIBUTING.md)과 로컬 그래프를 구분한다. GitHub 보호 규칙과 승인 여부는 설정 화면과 실제 PR이 있어야 증명할 수 있다. |
+| 2. main 보호 | `python3 practice.py`를 실행해 [거부 4건과 허용 6건](evidence/protection.txt)을 보여준다. GitHub 보호 규칙과 승인 여부는 설정 화면과 실제 PR이 있어야 증명할 수 있다. |
 | 3. 이슈 연결 | `python3 -m src issue 12`를 실행한다. 출력된 문구의 위치를 [PR 양식](.github/pull_request_template.md)에서 짚는다. |
 | 4. 역할별 병합 | `python3 verify.py`에서 L1~L6의 병합 커밋을 확인한다. [작업표](docs/tasks.md)에 역할별로 두 건씩 연결했다. |
 | 5. 검토 반영 | [L3](docs/tasks.md#review3)에서 True가 1로 처리되는 문제를 설명하고 `git show e83daa8`로 검사와 테스트를 보여준다. 자체 검토 사례다. |
