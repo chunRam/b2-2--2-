@@ -1,0 +1,83 @@
+$ git init -q --bare -b main team.git
+$ git init -q -b main work
+$ cd work
+$ git config --local user.name "Bora (AI agent)"
+$ git config --local user.email bora@agents.invalid
+$ git remote add origin ../team.git
+$ echo "검증 후 병합" > guide.txt
+$ git add guide.txt
+$ git commit -qm "docs: 병합 전 검증 원칙 작성"
+$ git switch -c feature/bora-guide
+Switched to a new branch 'feature/bora-guide'
+$ echo "검증 생략" > guide.txt
+$ git commit -am "docs: 복구 연습용 잘못된 안내 추가"
+[feature/bora-guide d7bed2b] docs: 복구 연습용 잘못된 안내 추가
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git push -q origin feature/bora-guide
+$ git ls-remote origin refs/heads/feature/bora-guide
+d7bed2ba155a92cab4268dc701c953772f049ee6	refs/heads/feature/bora-guide
+$ git log -1 --oneline
+d7bed2b docs: 복구 연습용 잘못된 안내 추가
+$ git revert --no-edit HEAD
+[feature/bora-guide 763529b] Revert "docs: 복구 연습용 잘못된 안내 추가"
+ Date: Fri Dec 18 20:39:45 2026 +0900
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git push -q origin feature/bora-guide
+$ git ls-remote origin refs/heads/feature/bora-guide
+763529b31482efafb215982fe97caeacb021e47b	refs/heads/feature/bora-guide
+$ git log --oneline -3
+763529b Revert "docs: 복구 연습용 잘못된 안내 추가"
+d7bed2b docs: 복구 연습용 잘못된 안내 추가
+c83fcc8 docs: 병합 전 검증 원칙 작성
+$ git diff --exit-code HEAD~2 origin/feature/bora-guide && echo "복구 전 원본과 원격 복구본 일치"
+복구 전 원본과 원격 복구본 일치
+$ cat guide.txt
+검증 후 병합
+
+$ echo "리뷰 의견 확인" >> guide.txt
+$ git status --short
+ M guide.txt
+$ git diff
+diff --git a/guide.txt b/guide.txt
+index abdeda6..b2daeb9 100644
+--- a/guide.txt
++++ b/guide.txt
+@@ -1 +1,2 @@
+ 검증 후 병합
++리뷰 의견 확인
+$ before=$(git hash-object guide.txt) && echo "$before"
+b2daeb95ebd0f9623e9006b9080ade5e944fdb24
+$ git stash push -m "검토 항목 임시 보관"
+Saved working directory and index state On feature/bora-guide: 검토 항목 임시 보관
+$ git status -sb
+## feature/bora-guide
+$ git stash list
+stash@{0}: On feature/bora-guide: 검토 항목 임시 보관
+$ git switch main
+Switched to branch 'main'
+$ cat guide.txt
+검증 후 병합
+$ git switch feature/bora-guide
+Switched to branch 'feature/bora-guide'
+$ git stash pop
+On branch feature/bora-guide
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   guide.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (a183d1075c0987c187ffea175c4ad9547ba3073e)
+$ git diff
+diff --git a/guide.txt b/guide.txt
+index abdeda6..b2daeb9 100644
+--- a/guide.txt
++++ b/guide.txt
+@@ -1 +1,2 @@
+ 검증 후 병합
++리뷰 의견 확인
+$ git hash-object guide.txt
+b2daeb95ebd0f9623e9006b9080ade5e944fdb24
+$ test "$before" = "$(git hash-object guide.txt)" && echo "보관 전후 파일 일치"
+보관 전후 파일 일치
+$ git stash list
