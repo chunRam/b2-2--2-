@@ -1,6 +1,6 @@
 # 작업별 사용 예시
 
-각 명령은 저장소 최상위 폴더에서 실행합니다.
+- 리뷰 의견 — `python3 -m src review src/issue.py 6 --risk "True가 1처럼 처리됩니다" --suggest "정수 타입도 검사하세요"`
 
 - 브랜치 이름 — `python3 -m src branch A "Add Tests"` → `feature/a-add-tests`
 - 커밋 제목 — `python3 -m src commit fix "이슈 번호 0 거부"` → `fix: 이슈 번호 0 거부`
