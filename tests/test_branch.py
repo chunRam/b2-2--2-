@@ -11,3 +11,7 @@ class BranchTests(unittest.TestCase):
         for topic in ("", "a/b", "..", "a--b", "-a", "a."):
             with self.subTest(topic=topic), self.assertRaises(ValueError):
                 branch_name("a", topic)
+
+    def test_multiline(self):
+        with self.assertRaises(ValueError):
+            branch_name("a", "add\ntests")

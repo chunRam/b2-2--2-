@@ -5,6 +5,8 @@ import re
 
 def branch_name(owner: str, topic: str) -> str:
     """branch_name("A", "Add Tests") -> 'feature/a-add-tests'"""
+    if any(c in owner + topic for c in "\r\n"):
+        raise ValueError("담당자와 주제는 한 줄로 입력하세요.")
     parts = []
     for value in (owner, topic):
         token = re.sub(r"\s+", "-", value.strip().lower())
