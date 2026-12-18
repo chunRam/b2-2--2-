@@ -4,3 +4,4 @@
 
 - 브랜치 이름 — `python3 -m src branch A "Add Tests"` → `feature/a-add-tests`
 - 커밋 제목 — `python3 -m src commit fix "이슈 번호 0 거부"` → `fix: 이슈 번호 0 거부`
+- 이슈 연결 — `python3 -m src issue 12` → `Closes #12`
