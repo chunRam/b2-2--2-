@@ -4,11 +4,11 @@
 
 | 수행 역할 | 상황과 검증 | 실행 순서와 원본 |
 |---|---|---|
-| Atlas · amend | 제목을 구체화한 뒤 `18639c1`과 `1ecd8c3`의 파일 차이가 없었다. | [안내](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/atlas.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/atlas.txt) |
-| Atlas · reset | `--soft` 후 스테이징에 남은 문장을 새 문장과 함께 `0e1592e`로 기록했다. | [절차](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/atlas.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/atlas.txt) |
-| Bora · revert | 별도 로컬 원격에 push한 `d7bed2b`를 `763529b`로 취소했다. 원격 복구본과 원래 파일의 diff는 비었다. | [절차](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/bora.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/bora.txt) |
-| Bora · stash | 전환 전후 파일 해시 `b2daeb95…`가 같았다. 여러 보관본에서 하나만 복원하는 방법도 확인했다. | [절차](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/bora.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/bora.txt) |
-| Codex · stash | 미커밋 오류를 보관하고 main을 확인한 뒤 복원했다. 아래의 검사에서 동일한 오류가 다시 검출됐다. | [검사 로그](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/codex.txt) |
+| Atlas · amend | 제목을 구체화한 뒤 `18639c1`과 `1ecd8c3`의 파일 차이가 없었다. | [안내](../docs/agents/atlas.md) · [출력](../evidence/agents/atlas.txt) |
+| Atlas · reset | `--soft` 후 스테이징에 남은 문장을 새 문장과 함께 `0e1592e`로 기록했다. | [절차](../docs/agents/atlas.md) · [출력](../evidence/agents/atlas.txt) |
+| Bora · revert | 별도 로컬 원격에 push한 `d7bed2b`를 `763529b`로 취소했다. 원격 복구본과 원래 파일의 diff는 비었다. | [절차](../docs/agents/bora.md) · [출력](../evidence/agents/bora.txt) |
+| Bora · stash | 전환 전후 파일 해시 `b2daeb95…`가 같았다. 여러 보관본에서 하나만 복원하는 방법도 확인했다. | [절차](../docs/agents/bora.md) · [출력](../evidence/agents/bora.txt) |
+| Codex · stash | 미커밋 오류를 보관하고 main을 확인한 뒤 복원했다. 아래의 검사에서 동일한 오류가 다시 검출됐다. | [검사 로그](../evidence/agents/codex.txt) |
 
 ### Codex의 검토 반영 실습
 

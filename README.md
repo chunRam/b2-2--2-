@@ -2,9 +2,9 @@
 
 브랜치 이름, 커밋 제목, 이슈 연결 문구와 PR 본문을 터미널에서 만든다. 입력을 검사하고 복사할 문구를 출력한다. 명령을 실행해도 GitHub에 글이 올라가거나 브랜치가 생성되지 않는다.
 
-[제출 색인](SUBMISSION.md) · [통합 실행 브랜치](https://github.com/chunRam/codyssey-b2-2-git-collaboration/tree/preview/b2-2-agents) · [실제 PR 목록](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pulls)
+[제출 색인](SUBMISSION.md) · [제출 브랜치 main](https://github.com/chunRam/codyssey-b2-2-git-collaboration/tree/main) · [병합한 PR 목록](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pulls?q=is%3Apr+is%3Amerged)
 
-사용자 소유의 GitHub 계정 한 개로 Codex, Atlas, Bora가 여섯 작업을 게시했다. 모든 PR은 보호된 `main`의 승인을 기다린다. 초기 1인 실습과 별도로 수행한 작업은 `preview/b2-2-agents`에서 함께 실행할 수 있다.
+사용자 소유의 GitHub 계정 한 개로 Codex, Atlas, Bora가 여섯 작업을 게시했다. 작업 PR 6건은 모두 `main`에 병합했다. 병합 시 필수 승인 수를 일시적으로 0명으로 낮췄고, 병합 후 1명으로 복원했다. 에이전트 검토와 GitHub 승인 기록은 [제출 색인](SUBMISSION.md)에 구분해 적었다.
 
 ### 통합 실행 예시
 
