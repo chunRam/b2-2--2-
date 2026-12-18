@@ -1,20 +1,18 @@
 # B2-2 평가 시연과 답변
 
-“한 사람이 세 역할로 실습했습니다. 이후 GitHub에서 main을 보호하고 문서 보완 PR 두 건을 열었습니다. 두 PR 모두 다른 사람의 승인을 기다리고 있습니다.”
-
-먼저 [PR #4의 제출물 인덱스](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/SUBMISSION.md)를 열고, GitHub에서 확인한 내역과 로컬 실습을 나눠 보여준다.
+먼저 [제출 색인](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/SUBMISSION.md)을 연다. 실제 GitHub 계정은 소유자 한 명이다. Codex, Atlas, Bora가 작업을 나눴다. 초기 A·B·C 실습은 별도 기록이다. 아래 통합 시연은 `preview/b2-2-agents` 기준이다.
 
 ## 1~8 · 자료를 열어 확인하기
 
 | 문항 | 시연할 내용 |
 |---|---|
-| 1. 팀 구성 | [개인 저장소](https://github.com/chunRam/codyssey-b2-2-git-collaboration)의 참여자는 소유자 1명이다. A·B·C는 역할 이름으로, 3~5명 팀 구성 요건은 남아 있다. |
-| 2. main 보호 | [GitHub 설정 캡처](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/evidence/github-main.jpg)에서 main, PR 필수, 승인 1명, 관리자 우회 금지를 짚는다. 보호 적용 이전의 로컬 병합은 별도로 설명한다. |
-| 3. 이슈 연결 | [PR #3](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/3)의 `Closes #1`과 [PR #4](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/4)의 `Closes #2`를 열어 연결된 이슈와 요구사항을 확인한다. |
-| 4. 작성자별 병합 | 두 PR 모두 작성자는 chunRam이며 승인 대기 중이다. 병합은 0건이다. `python3 verify.py`가 확인하는 6건은 [로컬 실습](docs/tasks.md)이다. |
-| 5. 검토 반영 | 팀원의 리뷰와 반영 기록은 없다. [L3](docs/tasks.md#review3)의 자체 검토 예시로 True가 1로 처리되는 문제를 설명하고 `git show e83daa8`로 변경을 보여준다. |
-| 6. 충돌 | `python3 verify.py`의 두 마커 블록을 비교한다. [첫 충돌](evidence/conflict-1.txt)에서는 두 예시를, [두 번째](evidence/conflict-2.txt)에서는 세 예시를 보존했다. |
-| 7. 복구 | [전후 출력](evidence/git-actions.txt)에서 amend, reset, stash, revert를 찾는다. `git diff 389388a^ 39b4c94`가 비어 있으면 임시 변경이 취소된 것이다. |
+| 1. 팀 구성 | [저장소](https://github.com/chunRam/codyssey-b2-2-git-collaboration)에서 GitHub 작성자와 PR 본문의 실제 수행 역할을 대조한다. |
+| 2. main 보호 | [설정 화면](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8ba7585d214cd7b91a6dcb27de8e4a74c22b06b6/evidence/github-main.jpg)에서 main, PR 필수, 승인 1명, 관리자 우회 금지를 짚는다. |
+| 3. 이슈 연결 | [PR #9](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9)의 `Closes #5`에서 이슈로 이동한다. 병합 전이므로 이슈는 열려 있다. |
+| 4. 작성자별 병합 | 역할별로 두 건씩 총 여섯 PR을 열었다. GitHub의 main 병합은 0건이다. 통합 브랜치와 main의 차이를 `git log --oneline origin/main..HEAD`로 확인한다. |
+| 5. 검토 반영 | [Bora의 검토](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9#pullrequestreview-6409786788)와 `git show c226c3b`를 보여준다. `python3 -m src hotfix 42 bad/ref`에서 주제만 안내하고 종료 코드 2인지 확인한다. |
+| 6. 충돌 | `git show --cc 55cc881`과 `git show --cc 8046f52`로 안내 문장과 두 새 명령의 예시를 확인한다. `python3 verify.py`의 두 건은 초기 실습이다. |
+| 7. 복구 | [공유 전](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/11/files)과 [공유 후](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12/files)의 출력에서 amend, reset, revert, stash를 보여준다. |
 | 8. 협업 문서 | [규칙](docs/CONTRIBUTING.md), [충돌](docs/conflict-resolution.md), [복구](docs/troubleshooting-log.md) 순으로 이동한다. |
 
 ## 9~13 · 구현 과정을 설명하기
@@ -35,7 +33,7 @@
 | 15. PR과 승인 | 작성자가 놓친 문제를 동료가 확인하고 변경 이유, 검토자와 수정 경위를 한곳에 남길 수 있다. |
 | 16. Issue와 PR | 이슈에서 요구사항을, PR에서 구현과 검토를 찾는다. 종료 키워드로 연결하면 기본 브랜치 병합 시 해당 이슈가 닫힌다. |
 | 17. reset과 revert | soft reset은 현재 브랜치의 위치를 옮기고 변경을 스테이징에 남긴다. 이미 공유했다면 취소 커밋을 추가하는 revert로 이력을 보존한다. 미완성 변경을 잠시 보관할 때는 stash를 쓴다. |
-| 18. 충돌 마커 | 일반 병합에서 `<<<<<<< HEAD`는 현재 쪽, `=======`는 경계, `>>>>>>>`는 상대 쪽 끝이다. 두 번째 충돌에서 현재 쪽만 채택하면 앞의 명령 두 개가 사라진다. |
+| 18. 충돌 마커 | 일반 병합에서 `<<<<<<< HEAD`는 현재 쪽, `=======`는 경계, `>>>>>>>`는 상대 쪽 끝이다. 통합 브랜치의 두 번째 충돌에서 현재 쪽만 채택하면 Bora의 리뷰 예시가 사라진다. |
 
 ## 19~22 · 상황에 대응하기
 

@@ -28,13 +28,13 @@
    git switch --no-track -c hotfix/42-reject-zero origin/main
    ```
 
-2. `python3 -m src issue 0`으로 문제를 재현하고 회귀 테스트와 최소 수정만 추가한다. 아래 배포 전 검사를 통과하면 수정한 파일을 커밋한다.
-3. `git push -u origin hotfix/42-reject-zero` 후 `main` 대상 PR에 `Fixes #42`, 영향 범위와 테스트 결과를 쓴다. 긴급 리뷰를 요청하고 다른 팀원 1명 이상이 최종 변경을 승인하면 병합한다. 승인자가 없으면 병합을 보류한다.
+2. `python3 -m src issue 0`으로 문제를 재현하고 회귀 테스트와 최소 수정만 추가한다. 커밋 전에 `git status --short`로 새 파일을 확인하고 `git diff --check`로 작업 폴더를 검사한다. 수정 파일을 스테이징한 뒤 `git diff --cached --check`와 테스트를 통과하면 커밋한다. [검사 시점 실습](../evidence/agents/codex.txt)에서 차이를 확인할 수 있다.
+3. 커밋 후 아래 배포 전 검사를 통과하면 `git push -u origin hotfix/42-reject-zero`로 올린다. `main` 대상 PR에 `Fixes #42`, 영향 범위와 테스트 결과를 쓴다. 긴급 리뷰를 요청하고 다른 팀원 1명 이상이 최종 변경을 승인하면 병합한다. 승인자가 없으면 병합을 보류한다.
 4. 병합된 `main`에서 같은 검사를 다시 실행한다. 배포 후 실제 사용 환경에서 정상·실패 입력을 재확인하고 배포한 커밋과 결과를 이슈에 남긴다. 문제가 재발하면 취소 커밋을 담은 PR로 복구한다.
 
 ### 배포 전 확인
 
-- [ ] `git diff --check origin/main...HEAD`에서 공백 오류나 새 충돌 마커가 없고, 변경 범위가 이슈와 일치한다.
+- [ ] `git diff --check origin/main...HEAD`에서 공백 오류나 새 충돌 마커가 없고, `git diff --stat origin/main...HEAD`의 변경 범위가 이슈와 일치한다. 두 명령은 커밋된 변경만 본다.
 - [ ] `python3 -m unittest discover -v`가 통과하고 변경된 사용 예시가 실제 출력과 일치한다.
 - [ ] `python3 -m src issue 12`는 `Closes #12`와 종료 코드 0, `python3 -m src issue 0`은 오류 안내와 종료 코드 2를 낸다. 각 실행 직후 `echo $?`로 확인한다.
 
@@ -70,7 +70,15 @@
 
 각자는 [복구 기록](troubleshooting-log.md)에 최소 한 번 참여한다. 작업 시작 상태와 실행 명령, 전후 차이, 선택 이유, 주의점을 남긴다.
 
-## 1인 실습에서의 적용
+## AI 에이전트와 진행한 작업
+
+GitHub 게시 계정은 `chunRam`이다. Codex가 검토와 통합을 조율하고 Atlas가 긴급 수정과 공유 전 복구를, Bora가 리뷰 도구와 공유 후 복구를 맡았다. [Atlas의 공유 전 점검](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/11/files)과 [Bora의 복구 후 확인](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/12/files)을 함께 사용한다.
+
+1. 역할 이름을 이슈와 PR에 쓰고 작업마다 독립 브랜치를 사용한다. 검토자는 파일, 재현 입력, 영향과 개선 방법을 적는다.
+2. 작성자는 검토에 답하고 수정 커밋을 연결한다. 검토자가 같은 입력으로 다시 확인한다. GitHub의 COMMENTED는 검토 의견이며 APPROVED 집계에서 제외한다.
+3. `preview/b2-2-agents`는 함께 실행해 보는 평가용 브랜치다. 보호된 `main`으로 병합하려면 별도 계정의 유효한 승인이 필요하다.
+
+## 초기 1인 실습에서의 적용
 
 A는 브랜치와 실행 진입점, B는 커밋과 PR 양식, C는 이슈와 통합 테스트를 담당한다. 역할별 검토 메모와 로컬 병합으로 연습한다. 실제 팀원이 참여할 때는 위 규칙을 함께 검토하고 문서 작성도 분담한다. CODEOWNERS의 개인 소유자 항목은 실제 팀 리뷰어로 바꾼다.
 
