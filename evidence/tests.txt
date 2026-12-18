@@ -1,0 +1,18 @@
+test_invalid_ref (tests.test_branch.BranchTests.test_invalid_ref) ... ok
+test_multiline (tests.test_branch.BranchTests.test_multiline) ... ok
+test_words (tests.test_branch.BranchTests.test_words) ... ok
+test_errors (tests.test_cli.CommandTests.test_errors) ... ok
+test_examples (tests.test_cli.CommandTests.test_examples) ... ok
+test_invalid (tests.test_commit.CommitTests.test_invalid) ... ok
+test_title (tests.test_commit.CommitTests.test_title) ... ok
+test_vague_title (tests.test_commit.CommitTests.test_vague_title) ... ok
+test_link (tests.test_issue.IssueTests.test_link) ... ok
+test_range (tests.test_issue.IssueTests.test_range) ... ok
+test_type (tests.test_issue.IssueTests.test_type) ... ok
+test_empty_fields (tests.test_pr.BodyTests.test_empty_fields) ... ok
+test_format (tests.test_pr.BodyTests.test_format) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.410s
+
+OK

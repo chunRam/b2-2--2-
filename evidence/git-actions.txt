@@ -1,0 +1,57 @@
+[amend]
+473a0a9 feat: 작업 브랜치 이름 생성
+36df6ea feat: 담당자와 주제로 feature 브랜치 이름 생성
+
+[reset]
+f5eff6d feat: 커밋 제목 생성 함수 추가
+M  docs/examples.md
+A  src/commit.py
+A  tests/test_commit.py
+ docs/examples.md     |  2 +-
+ src/commit.py        | 12 ++++++++++++
+ tests/test_commit.py | 13 +++++++++++++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+7402311 feat: 커밋 유형과 한 줄 제목 검사 및 예시 추가
+
+[stash]
+ M docs/examples.md
+Saved working directory and index state On feature/c-issue: 이슈 연결 예시 임시 보관
+## feature/c-issue
+2dcd69f merge: [1인 실습 L2] feature/b-commit 통합
+On branch feature/c-issue
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docs/examples.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (69a521c9c0779c047d5f3f51011145803736ff6b)
+diff --git a/docs/examples.md b/docs/examples.md
+index e9fbecb..f001e96 100644
+--- a/docs/examples.md
++++ b/docs/examples.md
+@@ -2,4 +2,4 @@
+
+ 각 명령은 저장소 최상위 폴더에서 실행합니다.
+
+-아직 등록한 명령이 없습니다.
++- 이슈 연결 — `python3 -m src issue 12` → `Closes #12`
+
+[revert]
+389388a docs: 원격 커밋 취소 연습용 임시 안내 문구 추가
+389388aa9a0348e61a62c10065169a2f57ee7847	refs/heads/feature/a-cli
+[feature/a-cli 39b4c94] Revert "docs: 원격 커밋 취소 연습용 임시 안내 문구 추가"
+ Date: Fri Dec 18 18:02:35 2026 +0900
+ 1 file changed, 2 deletions(-)
+39b4c9463adb658644fc30b67d7200904bde191b	refs/heads/feature/a-cli
+git diff --exit-code HEAD~2 HEAD => 0
+
+[squashed]
+e76ece1 docs: PR 본문 생성 명령과 출력 예시 추가
+c839e65 feat: 이슈 번호와 작업 설명으로 PR 본문 생성
+[detached HEAD 1bfe263] feat: 이슈와 작업 설명으로 PR 본문을 만들고 예시 제공
+ Date: Fri Dec 18 18:03:05 2026 +0900
+ 4 files changed, 46 insertions(+)
+ create mode 100644 src/pr.py
+1bfe263 feat: 이슈와 작업 설명으로 PR 본문을 만들고 예시 제공
+git diff --exit-code <정리 전> HEAD => 0

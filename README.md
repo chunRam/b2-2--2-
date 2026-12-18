@@ -1,18 +1,42 @@
-# B2-2 · Git 협업 실습
+# B2-2 · Git 협업 도우미
 
-[Codyssey](https://github.com/chunRam/codyssey) / AI·SW 기초 / B2-2
+브랜치 이름, 커밋 제목, 이슈 연결 문구와 PR 본문을 터미널에서 만든다. 입력을 검사하고 복사할 문구를 출력한다. 명령을 실행해도 GitHub에 글이 올라가거나 브랜치가 생성되지 않는다.
 
-**Git · 브랜치 · 코드 리뷰**
+**1인 실습** · 세 역할로 나눠 여섯 작업을 로컬에서 병합했다. 실제 GitHub 팀원, PR 승인과 보호 설정은 별도다. [제출물 인덱스](SUBMISSION.md)에서 역할과 근거를 확인할 수 있다.
 
-## 미션 목표
+## 실행 방법
 
-팀원과 작업을 나누고, 각자의 변경 사항이 하나의 브랜치로 합쳐지는 과정을 기록한다.
+Python 3.10 이상과 Git을 사용한다. 추가 패키지는 없다. 터미널에서 이 README가 있는 폴더로 이동한 뒤 실행한다.
 
-- 팀에서 사용할 저장소와 브랜치 전략을 정한다.
-- 이슈와 풀 리퀘스트를 연결해 작업 범위를 공유한다.
-- 리뷰와 충돌 해결 과정을 기록하고 병합 결과를 확인한다.
+```bash
+python3 -m src branch A "Add Tests"
+python3 -m src commit fix "이슈 번호 0 거부"
+python3 -m src issue 12
+python3 -m src pr 12 --what "0 입력 거부" --why "이슈 번호는 1부터 시작" --how "issue 0 실행 시 종료 코드 2 확인"
+```
 
-공동 작업을 시작하면 팀 저장소와 담당한 풀 리퀘스트를 여기에 연결한다.
+처음 세 명령은 각각 `feature/a-add-tests`, `fix: 이슈 번호 0 거부`, `Closes #12`를 출력한다. 마지막 명령은 [복사 가능한 PR 본문](docs/examples.md)을 만든다. `python3 -m src --help`로 하위 명령을 확인한다.
+
+## 자동 검증과 시연
+
+```bash
+python3 -m unittest discover -v
+python3 verify.py
+git log --oneline --graph --all
+```
+
+1. 테스트 13개가 통과하면 마지막에 `OK`가 나온다. 오류 시연은 `python3 -m src issue 0`을 실행하고 바로 `echo $?`로 종료 코드 2를 확인한다.
+2. 검증 프로그램은 로컬 병합 6건, revert 전후 파일 일치와 충돌 2건을 확인한다. 임시 파일에서 충돌을 다시 만들고 마커와 해결 결과를 비교한다.
+3. Git 이력이 없는 ZIP에서는 첫 번째 명령만 실행하고 [저장된 그래프](evidence/graph.txt)와 [충돌 기록](docs/conflict-resolution.md)을 연다.
+
+## 평가 문항별 바로가기
+
+| 문항 | 자료 |
+|---|---|
+| 1~5 · 팀, 이슈, PR, 리뷰 | [역할별 색인](SUBMISSION.md) · [작업 6건과 자체 검토](docs/tasks.md) |
+| 6~8 · 충돌, 복구, 문서 | [충돌 해결](docs/conflict-resolution.md) · [복구 4종](docs/troubleshooting-log.md) · [협업 규칙](docs/CONTRIBUTING.md) |
+| 9~13 · 작업 방식 | [실행 예시](docs/examples.md) · [PR 양식](.github/pull_request_template.md) |
+| 14~22 · 개념과 상황 대응 | [전체 22문항 시연 및 답변](DEMO.md) · [실습 출력](evidence/git-actions.txt) |
 
 ---
 
