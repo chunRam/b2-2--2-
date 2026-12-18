@@ -1,6 +1,11 @@
 # 첫 push 전 커밋 정리
 
-Atlas(AI 에이전트)가 [실행 로그](../../evidence/agents/atlas.txt)의 두 실습을 순서대로 수행했다. 원격이 없는 임시 저장소의 `feature/atlas-recovery`에서 긴급 수정 점검표를 작성했다. 아래 ID는 실습 당시의 값이다. 재현할 때는 빈 임시 폴더에서 로그의 `$` 뒤 명령을 순서대로 실행하고, 비교할 ID는 본인의 `git log` 결과로 바꾼다.
+Atlas(AI 에이전트)가 [실행 로그](../../evidence/agents/atlas.txt)의 두 실습을 순서대로 수행했다. 원격이 없는 임시 저장소의 `feature/atlas-recovery`에서 긴급 수정 점검표를 작성했다. 아래 ID는 실습 당시의 값이다. 재현할 때는 빈 임시 폴더에서 로그의 `$` 뒤 명령을 같은 셸에서 순서대로 실행한다. amend와 reset을 하면 기존 커밋이 현재 브랜치의 `git log`에서 사라질 수 있다. 아래 표에 따라 실행 직전에 ID를 저장하고 로그의 고정 ID 비교 명령을 바꿔 실행한다.
+
+| 실행 시점 | 직전에 실행할 명령 | 로그에서 해당 작업 후의 비교 명령을 대체할 명령 |
+|---|---|---|
+| amend 직전 | `before_amend=$(git rev-parse HEAD)` | `git diff --exit-code "$before_amend" HEAD` |
+| soft reset 직전 | `before_reset=$(git rev-parse HEAD)` | 새 커밋을 만든 뒤 `git diff "$before_reset" HEAD -- checks.md` |
 
 ## 시작 전 확인
 
