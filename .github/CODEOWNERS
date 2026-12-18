@@ -1,0 +1,5 @@
+# Personal repository owner. Replace with actual reviewers when forming the team.
+# This does not supply an independent approval.
+/src/ @chunRam
+/tests/ @chunRam
+/docs/ @chunRam
