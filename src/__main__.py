@@ -5,6 +5,7 @@ import argparse
 from .branch import branch_name
 from .commit import KINDS, commit_title
 from .issue import issue_link
+from .pr import pr_body
 
 
 def main() -> None:
@@ -24,6 +25,13 @@ def main() -> None:
     issue = commands.add_parser("issue", help="이슈 연결 문구 만들기")
     issue.add_argument("number", type=int)
     issue.set_defaults(run=lambda a: issue_link(a.number))
+
+    pr = commands.add_parser("pr", help="PR 본문 만들기")
+    pr.add_argument("number", type=int)
+    pr.add_argument("--what", required=True, help="변경 사항")
+    pr.add_argument("--why", required=True, help="변경 이유")
+    pr.add_argument("--how", required=True, help="확인 방법과 결과")
+    pr.set_defaults(run=lambda a: pr_body(a.number, a.what, a.why, a.how))
 
     args = parser.parse_args()
     try:
