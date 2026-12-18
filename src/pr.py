@@ -8,5 +8,7 @@ def pr_body(number: int, what: str, why: str, how: str) -> str:
     sections = [("What", what), ("Why", why), ("How", how)]
     blocks = ["## 연결 이슈\n" + issue_link(number)]
     for title, value in sections:
+        if not value.strip():
+            raise ValueError(f"{title} 항목을 입력하세요.")
         blocks.append(f"## {title}\n{value.strip()}")
     return "\n\n".join(blocks)
