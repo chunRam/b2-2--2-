@@ -31,6 +31,8 @@ python3 -m src pr 12 --what "0 입력 거부" --why "이슈 번호는 1부터 �
 
 ## 자동 검증과 시연
 
+[통합 테스트 27개](evidence/agents/tests.txt) · [통합 그래프](evidence/agents/graph.txt) · [교차 리뷰와 수정 내역](SUBMISSION.md)
+
 ```bash
 python3 -m unittest discover -v
 python3 verify.py
