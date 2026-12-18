@@ -11,3 +11,8 @@ class IssueTests(unittest.TestCase):
         for value in (-1, 0):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 issue_link(value)
+
+    def test_type(self):
+        for value in (True, 1.5, "12"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                issue_link(value)

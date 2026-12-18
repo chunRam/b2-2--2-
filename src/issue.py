@@ -3,6 +3,6 @@
 
 def issue_link(number: int) -> str:
     """issue_link(12) -> 'Closes #12'"""
-    if number < 1:
+    if type(number) is not int or number < 1:
         raise ValueError("이슈 번호는 1 이상의 정수여야 합니다.")
     return f"Closes #{number}"
