@@ -26,7 +26,10 @@ def main() -> None:
     issue.set_defaults(run=lambda a: issue_link(a.number))
 
     args = parser.parse_args()
-    print(args.run(args))
+    try:
+        print(args.run(args))
+    except ValueError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
