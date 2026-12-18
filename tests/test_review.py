@@ -17,6 +17,14 @@ class ReviewTests(unittest.TestCase):
             with self.subTest(line=line), self.assertRaisesRegex(ValueError, "줄 번호"):
                 review_comment("a.py", line, "위험", "제안")
 
+    def test_cli_path_controls(self):
+        for path in ("src/issue.py\n", "\tsrc/file", "file.py\r"):
+            with self.subTest(path=path):
+                result = invoke("review", path, "1", "--risk", "빈 값", "--suggest", "공백 검사")
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("파일 경로", result.stderr)
+
     def test_content(self):
         for bad in ("", "  ", "여러\n줄"):
             with self.subTest(bad=bad):

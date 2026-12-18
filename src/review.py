@@ -3,7 +3,8 @@
 
 def review_comment(path: str, line: int, risk: str, suggest: str) -> str:
     """파일을 읽지 않고 저장소 기준 상대 경로와 한 줄 의견의 형식을 검사한다."""
-    path = path.strip()
+    # 탭과 줄바꿈은 아래의 문자 검사에서 거부하도록 일반 공백만 정리한다.
+    path = path.strip(" ")
     if (not path.isprintable() or any(c in path for c in ":\\`")
             or any(part in ("", ".", "..") for part in path.split("/"))):
         raise ValueError("파일 경로는 저장소 기준 상대 경로로 입력하세요.")
