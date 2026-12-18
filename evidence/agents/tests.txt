@@ -1,0 +1,32 @@
+test_count_only_merges_to_main (tests.test_activity.ActivityTests.test_count_only_merges_to_main) ... ok
+test_distinguish_role_from_account_and_approval (tests.test_activity.ActivityTests.test_distinguish_role_from_account_and_approval) ... ok
+test_duplicate (tests.test_activity.ActivityTests.test_duplicate) ... ok
+test_invalid_ref (tests.test_branch.BranchTests.test_invalid_ref) ... ok
+test_multiline (tests.test_branch.BranchTests.test_multiline) ... ok
+test_words (tests.test_branch.BranchTests.test_words) ... ok
+test_errors (tests.test_cli.CommandTests.test_errors) ... ok
+test_examples (tests.test_cli.CommandTests.test_examples) ... ok
+test_invalid (tests.test_commit.CommitTests.test_invalid) ... ok
+test_title (tests.test_commit.CommitTests.test_title) ... ok
+test_vague_title (tests.test_commit.CommitTests.test_vague_title) ... ok
+test_cli (tests.test_hotfix.HotfixTests.test_cli) ... ok
+test_cli_errors (tests.test_hotfix.HotfixTests.test_cli_errors) ... ok
+test_invalid_issue_number (tests.test_hotfix.HotfixTests.test_invalid_issue_number) ... ok
+test_invalid_topic (tests.test_hotfix.HotfixTests.test_invalid_topic) ... ok
+test_name (tests.test_hotfix.HotfixTests.test_name) ... ok
+test_link (tests.test_issue.IssueTests.test_link) ... ok
+test_range (tests.test_issue.IssueTests.test_range) ... ok
+test_type (tests.test_issue.IssueTests.test_type) ... ok
+test_empty_fields (tests.test_pr.BodyTests.test_empty_fields) ... ok
+test_format (tests.test_pr.BodyTests.test_format) ... ok
+test_cli (tests.test_review.ReviewTests.test_cli) ... ok
+test_cli_error (tests.test_review.ReviewTests.test_cli_error) ... ok
+test_cli_path_controls (tests.test_review.ReviewTests.test_cli_path_controls) ... ok
+test_content (tests.test_review.ReviewTests.test_content) ... ok
+test_format (tests.test_review.ReviewTests.test_format) ... ok
+test_location (tests.test_review.ReviewTests.test_location) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.759s
+
+OK

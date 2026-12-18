@@ -1,6 +1,6 @@
 # B2-2 · Git 협업 도우미 제출 색인
 
-[저장소](https://github.com/chunRam/codyssey-b2-2-git-collaboration) · [통합 실행본](https://github.com/chunRam/codyssey-b2-2-git-collaboration/tree/preview/b2-2-agents) · [22문항 시연](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/DEMO.md) · [통합 그래프](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/graph.txt)
+[저장소](https://github.com/chunRam/codyssey-b2-2-git-collaboration) · [통합 실행본](https://github.com/chunRam/codyssey-b2-2-git-collaboration/tree/preview/b2-2-agents) · [22문항 시연](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/DEMO.md) · [통합 테스트 27개](evidence/agents/tests.txt) · [통합 그래프](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/graph.txt)
 
 **선택 결과물은 Python 유틸 함수 모음이다.** 사용자 소유 저장소에서 Codex가 작업을 조율하고, Atlas와 Bora가 각각 별도 복제본에서 구현·검토했다. 세 이름은 AI 작업 역할이다. 공개 이슈, PR, 검토와 답글은 소유자 `chunRam` 계정으로 게시했다. 에이전트의 Git 커밋 저자 표시는 GitHub 협업자 권한을 뜻하지 않는다.
 
