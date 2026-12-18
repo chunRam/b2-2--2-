@@ -1,5 +1,24 @@
 # Git 트러블슈팅 실습 기록
 
+## 에이전트별 실행 기록
+
+| 수행 역할 | 상황과 검증 | 실행 순서와 원본 |
+|---|---|---|
+| Atlas · amend | 제목을 구체화한 뒤 `18639c1`과 `1ecd8c3`의 파일 차이가 없었다. | [안내](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/atlas.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/atlas.txt) |
+| Atlas · reset | `--soft` 후 스테이징에 남은 문장을 새 문장과 함께 `0e1592e`로 기록했다. | [절차](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/atlas.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/atlas.txt) |
+| Bora · revert | 별도 로컬 원격에 push한 `d7bed2b`를 `763529b`로 취소했다. 원격 복구본과 원래 파일의 diff는 비었다. | [절차](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/bora.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/bora.txt) |
+| Bora · stash | 전환 전후 파일 해시 `b2daeb95…`가 같았다. 여러 보관본에서 하나만 복원하는 방법도 확인했다. | [절차](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/docs/agents/bora.md) · [출력](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/bora.txt) |
+| Codex · stash | 미커밋 오류를 보관하고 main을 확인한 뒤 복원했다. 아래의 검사에서 동일한 오류가 다시 검출됐다. | [검사 로그](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/preview/b2-2-agents/evidence/agents/codex.txt) |
+
+### Codex의 검토 반영 실습
+
+1. 격리한 복제본에서 추적 파일에 줄 끝 공백을 넣었다. `git diff --check origin/main...HEAD`는 0이었고 `git diff --check`는 2였다.
+2. `git add` 후에는 `git diff --cached --check`에서만 오류가 검출됐다. `git restore --staged`로 스테이징을 해제했다.
+3. `git stash push`로 보관하고 main에서 작업 폴더가 깨끗한지 확인했다. 원래 브랜치에서 `git stash pop` 후 같은 줄의 오류가 다시 검출됐다.
+4. 공백을 제거하고 스테이징 전후와 커밋 후 검사를 모두 통과했다. 검사 시점에 맞는 명령을 사용해야 한다. 로그의 줄 끝 공백은 문서 저장 시 정리했다.
+
+## 초기 1인 실습
+
 [실제 전후 출력](../evidence/git-actions.txt) · [로컬 병합 이력](../evidence/graph.txt)
 
 한 명이 역할을 나눠 진행했다. 당시 `origin`은 로컬에 만든 별도 bare 저장소였다. 각 절은 서로 다른 시점의 기록이다. 현재 저장소에서 이어서 실행하지 않는다.

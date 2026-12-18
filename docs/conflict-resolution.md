@@ -1,5 +1,21 @@
 # 충돌 해결 기록
 
+## 에이전트 협업 중 발생한 충돌 2건
+
+`f5fc580`에서 시작한 세 작업이 `docs/examples.md`의 같은 안내 한 줄을 다르게 바꿨다. 평가용 브랜치에서 Codex가 먼저 실행 위치와 게시 범위를 적은 뒤 Atlas와 Bora의 예시를 차례로 병합했다. 아래는 로컬 통합 시 실제로 발생한 비자명 충돌이다.
+
+| 작업 · 담당 | 충돌 전 의도와 결정 | 마커 원본 | 해결 커밋 |
+|---|---|---|---|
+| [PR #9](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/9) 예시 · Atlas | 실행 위치를 지우면 명령을 어디서 실행할지 알 수 없다. 안내 아래에 핫픽스 예시를 따로 배치했다. | [충돌 1](../evidence/agents/conflict-1.txt) | [55cc881](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/55cc8818725e99c7f04aabdc31d2ef561bcf27ae) |
+| [PR #10](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pull/10) 예시 · Bora | 기존 안내와 핫픽스를 유지하고 리뷰 예시에 위험과 제안 두 인수를 모두 남겼다. | [충돌 2](../evidence/agents/conflict-2.txt) | [8046f52](https://github.com/chunRam/codyssey-b2-2-git-collaboration/commit/8046f52bd454ba605388bb034bddb2830a349e9a) |
+
+1. Codex가 `lab/codex-example`의 변경을 통합한 후 `git merge --no-ff lab/atlas-example`과 `git merge --no-ff lab/bora-example`을 순서대로 실행했다. 각 병합에서 `git status --short`에 `UU docs/examples.md`가 표시됐다.
+2. Atlas와 Bora가 각각 예시를 독립된 줄로 두고 실행 안내도 보존하기로 합의했다. Codex가 매번 마커를 제거한 뒤 `git add docs/examples.md`, `git diff --cached --check`, `git commit`으로 해결했다.
+3. 두 에이전트가 `8046f52`의 [예시 파일](https://github.com/chunRam/codyssey-b2-2-git-collaboration/blob/8046f52bd454ba605388bb034bddb2830a349e9a/docs/examples.md)을 다시 확인했다. 핫픽스 출력은 `hotfix/42-reject-zero`였고 리뷰 명령은 경로·줄 번호와 위험·제안을 모두 출력했다.
+4. 전체 이력이 있으면 `git show --cc 55cc881`과 `git show --cc 8046f52`로 양쪽 부모와 결과를 비교한다. 다음 작업부터 안내 문장은 통합 담당이 유지하고 기능 담당자는 자기 예시 줄만 수정한다.
+
+## 초기 1인 실습
+
 한 명이 A, B, C의 작업을 같은 커밋 `4affe64`에서 시작했다. 세 역할이 모두 [예시 파일](examples.md)의 같은 안내 문장을 자기 예시로 교체했다. 두 차례 모두 같은 파일의 같은 구간을 다르게 바꾼 비자명 충돌이다.
 
 | 충돌과 원본 | 같은 구간에서 겹친 변경 | 해결 커밋 | 결과 |

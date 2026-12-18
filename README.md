@@ -2,7 +2,19 @@
 
 브랜치 이름, 커밋 제목, 이슈 연결 문구와 PR 본문을 터미널에서 만든다. 입력을 검사하고 복사할 문구를 출력한다. 명령을 실행해도 GitHub에 글이 올라가거나 브랜치가 생성되지 않는다.
 
-**1인 실습** · 세 역할로 나눠 여섯 작업을 로컬에서 병합했다. GitHub에서는 `main` 보호를 설정하고 이슈에 연결한 PR 두 건을 열었다. 두 건 모두 다른 사람의 승인을 기다리고 있다. [제출물 인덱스](SUBMISSION.md)에서 실제 PR과 로컬 실습을 구분해 확인할 수 있다.
+[제출 색인](SUBMISSION.md) · [통합 실행 브랜치](https://github.com/chunRam/codyssey-b2-2-git-collaboration/tree/preview/b2-2-agents) · [실제 PR 목록](https://github.com/chunRam/codyssey-b2-2-git-collaboration/pulls)
+
+사용자 소유의 GitHub 계정 한 개로 Codex, Atlas, Bora가 여섯 작업을 게시했다. 모든 PR은 보호된 `main`의 승인을 기다린다. 초기 1인 실습과 별도로 수행한 작업은 `preview/b2-2-agents`에서 함께 실행할 수 있다.
+
+### 통합 실행 예시
+
+```bash
+python3 -m src hotfix 42 "Reject Zero"
+python3 -m src review src/issue.py 6 --risk "잘못된 번호" --suggest "타입 검사"
+python3 -m src.activity
+```
+
+첫 명령은 `hotfix/42-reject-zero`를 출력한다. 두 번째는 위치와 검토 의견을 만들며 경로와 줄 번호의 형식만 확인한다. 마지막은 저장된 GitHub 기록에서 역할별 검토 수와 승인·병합 수를 구분한다.
 
 ## 실행 방법
 
@@ -26,8 +38,8 @@ python3 practice.py
 git log --oneline --graph --all
 ```
 
-1. 테스트 13개가 통과하면 마지막에 `OK`가 나온다. 오류 시연은 `python3 -m src issue 0`을 실행하고 바로 `echo $?`로 종료 코드 2를 확인한다.
-2. 검증 프로그램은 로컬 병합 6건, revert 전후 파일 일치와 충돌 2건을 확인한다. 임시 파일에서 충돌을 다시 만들고 마커와 해결 결과를 비교한다.
+1. 전체 테스트가 통과하면 마지막에 `OK`가 나온다. 오류 시연은 `python3 -m src issue 0`을 실행하고 바로 `echo $?`로 종료 코드 2를 확인한다.
+2. 검증 프로그램은 초기 1인 실습의 로컬 병합 6건, revert 전후 파일 일치와 충돌 2건을 확인한다. 임시 파일에서 충돌을 다시 만들고 마커와 해결 결과를 비교한다.
 3. macOS 또는 Linux에서 `python3 practice.py`로 [보호 규칙 시연](evidence/protection.txt)을 실행한다. 임시 로컬 Git 원격에서 직접 push, 승인 누락, 자기 승인, 검토 뒤 변경을 각각 거부하고 역할별 병합 여섯 건을 재생한다. 끝나면 임시 폴더가 지워진다.
 4. Git 이력이 없는 ZIP에서는 첫 번째 명령만 실행하고 [저장된 그래프](evidence/graph.txt)와 [충돌 기록](docs/conflict-resolution.md)을 연다.
 
