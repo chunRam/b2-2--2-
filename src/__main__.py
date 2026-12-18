@@ -3,6 +3,7 @@
 import argparse
 
 from .branch import branch_name
+from .hotfix import hotfix_name
 from .commit import KINDS, commit_title
 from .issue import issue_link
 from .pr import pr_body
@@ -16,6 +17,11 @@ def main() -> None:
     branch.add_argument("owner")
     branch.add_argument("topic")
     branch.set_defaults(run=lambda a: branch_name(a.owner, a.topic))
+
+    hotfix = commands.add_parser("hotfix", help="긴급 수정 브랜치 이름 만들기")
+    hotfix.add_argument("number", type=int)
+    hotfix.add_argument("topic")
+    hotfix.set_defaults(run=lambda a: hotfix_name(a.number, a.topic))
 
     commit = commands.add_parser("commit", help="커밋 제목 만들기")
     commit.add_argument("kind", choices=KINDS)
